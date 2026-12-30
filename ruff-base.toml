@@ -1,0 +1,20 @@
+# Copied from axiotypic/standards standards/shared/files/ruff-base.toml. Change it there; the check-agent-standards action fails on local edits.
+# Ruff's rules, which the repository's settings extend:
+#
+#   [tool.ruff]
+#   extend = "ruff-base.toml"
+#
+# They add their own target version, source folders and rules, with extend-select.
+
+# The limit in .editorconfig.
+line-length = 120
+
+[lint]
+select = [
+    "B",  # bugbear
+    "E",  # pycodestyle
+    "F",  # Pyflakes
+    "I",  # import order
+    "UP", # pyupgrade
+    "W",  # pycodestyle warnings
+]
