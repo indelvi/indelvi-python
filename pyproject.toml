@@ -1,0 +1,46 @@
+# The workspace. Each package has its own pyproject.toml in packages/.
+[project]
+name = "indelvi-python"
+version = "0"
+requires-python = ">=3.13"
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+
+[tool.uv.workspace]
+members = ["packages/*"]
+
+[dependency-groups]
+dev = [
+    "mypy>=2.5",
+    "pytest>=9.2",
+    "ruff>=0.17.8",
+]
+
+[tool.ruff]
+extend = "ruff-base.toml"
+target-version = "py313"
+
+[tool.ruff.lint]
+extend-select = ["ANN", "D", "PT", "RUF", "SIM"]
+ignore = [
+    "D105", # A special method such as __repr__ does what its name says.
+    "D107", # The docstring of a class covers __init__.
+    "D203", # Conflicts with D211.
+    "D213", # Conflicts with D212.
+]
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["ANN", "D"]
+
+[tool.mypy]
+strict = true
+namespace_packages = true
+explicit_package_bases = true
+
+[tool.pytest]
+strict = true
+addopts = ["--import-mode=importlib"]
+filterwarnings = ["error"]
+testpaths = ["packages"]
